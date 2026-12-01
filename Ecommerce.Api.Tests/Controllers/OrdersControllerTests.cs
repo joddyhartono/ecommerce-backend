@@ -102,7 +102,7 @@ namespace Ecommerce.Api.Tests.Controllers
                                 Name = "Product",
                                 Description = "Description",
                                 Price = 800000,
-                                ImageUrl = ""
+                                Image = ""
                             }
                         }
                     }
@@ -198,7 +198,7 @@ namespace Ecommerce.Api.Tests.Controllers
                             Name = "Product",
                             Description = "Description",
                             Price = 800000,
-                            ImageUrl = ""
+                            Image = ""
                         }
                     }
                 }
