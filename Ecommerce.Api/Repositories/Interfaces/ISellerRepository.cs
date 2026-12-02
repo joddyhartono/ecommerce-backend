@@ -11,5 +11,7 @@ namespace Ecommerce.Api.Repositories.Interfaces
         Product? UpdateProduct(Product product);
         Product? CreateProduct(Product product, int userId);
         List<Product> GetProductsBySellerId(int sellerId);
+        Seller GetProfile(int userId);
+        Seller UpdateProfile(Seller seller, int userId);
     }
 }

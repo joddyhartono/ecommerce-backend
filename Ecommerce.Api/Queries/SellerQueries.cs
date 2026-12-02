@@ -51,5 +51,18 @@ namespace Ecommerce.Api.Queries
             WHERE s.user_id = @UserId
             RETURNING id, category_id AS CategoryId, name, description, price, image
         ";
+
+        public const string qGetProfile = @"
+            SELECT id, name, description, image
+            FROM sellers
+            WHERE user_id = @UserId
+        ";
+
+        public const string qUpdateProfile = @"
+            UPDATE sellers
+            SET name = @Name, description = @Description, image = @Image
+            WHERE user_id = @UserId
+            RETURNING id, name, description, image
+        ";
     }
 }

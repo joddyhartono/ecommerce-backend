@@ -80,11 +80,33 @@ namespace Ecommerce.Api.Repositories
             }
         }
 
+        public Seller GetProfile(int userId)
+        {
+            using (var connection = CreateConnection())
+            {
+                return connection.QueryFirstOrDefault<Seller>(SellerQueries.qGetProfile, new { UserId = userId });
+            }
+        }
+
         public Product? UpdateProduct(Product product)
         {
             using (var connection = CreateConnection())
             {
                 return connection.QueryFirstOrDefault<Product>(SellerQueries.qUpdateProduct, product);
+            }
+        }
+
+        public Seller UpdateProfile(Seller seller, int userId)
+        {
+            using (var connection = CreateConnection())
+            {
+                return connection.QueryFirstOrDefault<Seller>(SellerQueries.qUpdateProfile, new
+                {
+                    Name = seller.Name,
+                    Description = seller.Description,
+                    Image = seller.Image,
+                    UserId = userId
+                });
             }
         }
     }

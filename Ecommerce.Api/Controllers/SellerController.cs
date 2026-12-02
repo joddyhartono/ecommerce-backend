@@ -217,5 +217,51 @@ namespace Ecommerce.Api.Controllers
                 return StatusCode(500, "Internal server error");
             }
         }
+
+        [Authorize]
+        [HttpGet("profile")]
+        public IActionResult GetProfile()
+        {
+            _logger.LogInformation("GetProfile started");
+            try
+            {
+                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                if(!int.TryParse(userIdClaim, out var userId))
+                {
+                    return Unauthorized();
+                }
+                var profile = _repository.GetProfile(userId);
+                _logger.LogInformation("GetProfile success");
+                return Ok(profile);
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "An error occurred while getting a profile");
+                return StatusCode(500, "Internal server error");
+            }
+        }
+
+        [Authorize]
+        [HttpPut("profile")]
+        public IActionResult UpdateProfile([FromBody] Seller seller)
+        {
+            _logger.LogInformation("UpdateProfile started");
+            try
+            {
+                var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+                if(!int.TryParse(userIdClaim, out var userId))
+                {
+                    return Unauthorized();
+                }
+                var updated = _repository.UpdateProfile(seller, userId);
+                _logger.LogInformation("UpdateProfile success");
+                return Ok(updated);
+            }
+            catch (Exception e)
+            {
+                _logger.LogError(e, "An error occurred while updating a profile");
+                return StatusCode(500, "Internal server error");
+            }
+        }
     }
 }
